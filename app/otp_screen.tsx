@@ -11,6 +11,7 @@ const INITIAL_SECONDS = 130;
 
 export default function OTPScreen() {
     const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
+    const [otp, setOtp] = useState('');
     const isExpired = secondsLeft === 0;
 
     useEffect(() => {
@@ -60,7 +61,7 @@ export default function OTPScreen() {
             <OtpInput numberOfDigits={4}
                 type="numeric"
                 focusColor={Colors.light.accentPrimary}
-                onTextChange={(text) => console.log(text)}
+                onTextChange={(text) => setOtp(text)}
 
                 theme={{
                     containerStyle: otpStyles.container,
@@ -94,8 +95,8 @@ export default function OTPScreen() {
 
            <View style={{marginTop:"auto"}}>
            <AppButton onPress={function (): void {
-               
-            } } title={"Verify"}/>
+
+            }} title={"Verify"} disabled={otp.length < 4} />
            </View>
         </KeyboardAwareScrollView>
     </SafeAreaView>
