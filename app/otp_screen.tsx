@@ -1,13 +1,36 @@
 import AppButton from "@/components/ui/app_button";
 import { Colors } from "@/constants/theme";
+import React, { useEffect, useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { OtpInput } from "react-native-otp-entry";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { globalTextStyles } from "../components/themed-text";
 
+const INITIAL_SECONDS = 130;
+
 export default function OTPScreen() {
-    
+    const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
+    const isExpired = secondsLeft === 0;
+
+    useEffect(() => {
+        if (isExpired) return;
+        const timer = setInterval(() => {
+            setSecondsLeft(s => s - 1);
+        }, 1000);
+        return () => clearInterval(timer);
+    }, [isExpired]);
+
+    const formatTime = (totalSeconds: number) => {
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        return `${m}:${s.toString().padStart(2, '0')}`;
+    };
+
+    const handleResend = () => {
+        setSecondsLeft(INITIAL_SECONDS);
+    };
+
     return <SafeAreaView style={{
         backgroundColor: 'white',
         flex: 1,
@@ -55,12 +78,17 @@ export default function OTPScreen() {
                     fontFamily: 'Inter',
                     fontWeight: '500',
                     color: Colors.dark.black,
-                }}>(2:10)
+                }}>
+                    {!isExpired && `(${formatTime(secondsLeft)})`}
                     <Text style={globalTextStyles.beforeLink}>
                         {' '} Resend Code? {' '}
                     </Text>
-                    <Text style={globalTextStyles.link}>Click here</Text>
-
+                    <Text
+                        style={isExpired ? globalTextStyles.link : globalTextStyles.beforeLink}
+                        onPress={isExpired ? handleResend : undefined}
+                    >
+                        Click here
+                    </Text>
                 </Text>
             </View>
 
