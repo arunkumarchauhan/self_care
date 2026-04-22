@@ -24,7 +24,8 @@ export const Colors = {
     grayScale3: '#EFF2F1',
     grayScale4: '#F4F6F5',
     grayScale1: '#1C1F1E',
-    grayScale5: '#CDCFCE'
+    grayScale5: '#CDCFCE',
+    accentPrimary4: '#FF6C52'
   },
   dark: {
     text: '#ECEDEE',
@@ -41,7 +42,8 @@ export const Colors = {
     grayScale3: '#EFF2F1',
     grayScale4: '#F4F6F5',
     grayScale1: '#1C1F1E',
-    grayScale5: '#CDCFCE'
+    grayScale5: '#CDCFCE',
+    accentPrimary4: '#FF6C52'
   },
 };
 

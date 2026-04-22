@@ -66,7 +66,7 @@ export default function SignIn() {
                                     onChangeText={onChange}
                                 />
                                 {errors.email && (
-                                    <Text style={{ color: 'red', fontSize: 12 }}>{errors.email.message}</Text>
+                                    <Text style={globalTextStyles.textInputErrorStyle}>{errors.email.message}</Text>
                                 )}
                             </View>
                         )}
@@ -97,7 +97,7 @@ export default function SignIn() {
                                     onChangeText={onChange}
                                 />
                                 {errors.password && (
-                                    <Text style={{ color: 'red', fontSize: 12 }}>{errors.password.message}</Text>
+                                    <Text style={globalTextStyles.textInputErrorStyle}>{errors.password.message}</Text>
                                 )}
                             </View>
                         )}

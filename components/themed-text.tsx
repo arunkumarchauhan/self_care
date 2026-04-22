@@ -52,7 +52,7 @@ export const globalTextStyles = StyleSheet.create({
     lineHeight: 32,
     fontFamily: 'Roboto',
   },
-  pageTitle:{
+  pageTitle: {
     fontSize: 28,
     fontWeight: 'bold',
     lineHeight: 38,
@@ -63,33 +63,40 @@ export const globalTextStyles = StyleSheet.create({
     fontWeight: 'bold',
     fontFamily: 'Roboto',
   },
-  beforeLink:{
+  beforeLink: {
     fontSize: 14,
     fontFamily: 'Inter',
     fontWeight: '400',
-    color:Colors.light.grayScale2,
-},
+    color: Colors.light.grayScale2,
+  },
   link: {
     fontSize: 14,
-    color:Colors.light.accentPrimary,
-    fontWeight:'500',
+    color: Colors.light.accentPrimary,
+    fontWeight: '500',
     fontFamily: 'Inter',
     textDecorationLine: 'underline',
   },
-  textInput:{
+  textInput: {
     fontSize: 14,
     fontWeight: '500',
-    flex:1,
+    flex: 1,
     fontFamily: 'Inter-Medium',
     color: Colors.light.black,
   },
-inputBoxStyle:{
-      flexDirection:'row',
-      width: '100%',
-      paddingHorizontal: 18,
-      borderRadius: 10,
-      height: 48,
-      alignItems: 'center',
-     backgroundColor: Colors.light.grayScale5,
-}
+  inputBoxStyle: {
+    flexDirection: 'row',
+    width: '100%',
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    height: 48,
+    alignItems: 'center',
+    backgroundColor: Colors.light.grayScale5,
+  },
+  textInputErrorStyle: {
+    color: Colors.light.accentPrimary4,
+    fontSize: 12,
+    marginTop: 4,
+    fontFamily: 'Inter',
+    fontWeight: '500'
+  }
 });
