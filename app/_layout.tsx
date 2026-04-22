@@ -23,6 +23,7 @@ export default function RootLayout() {
         <Stack.Screen name="user_detail" options={{ headerShown:false }} />
         <Stack.Screen name="sign_in" options={{ headerShown:false }} />
         <Stack.Screen name="sign_up" options={{ headerShown:false }} />
+        <Stack.Screen name="otp_screen" options={{ headerShown:false }} />
 
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>

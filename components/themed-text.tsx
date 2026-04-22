@@ -2,6 +2,7 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { DefaultTheme } from '@react-navigation/native';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
@@ -58,6 +59,14 @@ export const globalTextStyles = StyleSheet.create({
     lineHeight: 38,
     fontFamily: 'Roboto',
   },
+  pageSubTitle: {
+          ...DefaultTheme.fonts.medium,
+          fontSize: 16,
+          letterSpacing: 0,
+          color: Colors.light.grayScale2,
+          marginBottom: 64,
+  
+      },
   subtitle: {
     fontSize: 20,
     fontWeight: 'bold',

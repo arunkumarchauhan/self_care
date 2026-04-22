@@ -43,7 +43,7 @@ export default function UserDetail() {
                     </Text>
 
                     <Text
-                        style={userDetailStyles.subTitle}
+                        style={globalTextStyles.pageSubTitle}
                     >
                         Ed laoreet eros laoreet.
                     </Text>
@@ -153,14 +153,7 @@ function BirthdayTitleValue({ title, value, maxLength, setText
 
 const userDetailStyles = StyleSheet.create({
 
-    subTitle: {
-        ...DefaultTheme.fonts.medium,
-        fontSize: 16,
-        letterSpacing: 0,
-        color: Colors.light.grayScale2,
-        marginBottom: 64,
-
-    },
+ 
     sectionTitle: {
         ...DefaultTheme.fonts.bold,
         fontSize: 18,

@@ -20,8 +20,11 @@ export default function SignIn() {
     const [isPassowrdVisible, setIsPasswordVisible] = React.useState(false);
     const router = useRouter();
     const { control, handleSubmit, formState: { errors } } = useForm<SignInFormData>();
-    const onSubmit = (data: SignInFormData) => console.log(data);
-
+    const onSubmit = (data: SignInFormData) => {
+        console.log(data);
+        router.push('/otp_screen');
+    };
+      
     return <GestureHandlerRootView>
         <SafeAreaView style={{
             backgroundColor: DefaultTheme.colors.background,
