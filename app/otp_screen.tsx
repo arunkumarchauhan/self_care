@@ -1,18 +1,19 @@
 import AppButton from "@/components/ui/app_button";
 import { Colors } from "@/constants/theme";
+import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { OtpInput } from "react-native-otp-entry";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { globalTextStyles } from "../components/themed-text";
-
 const INITIAL_SECONDS = 130;
 
 export default function OTPScreen() {
     const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
     const [otp, setOtp] = useState('');
     const isExpired = secondsLeft === 0;
+    const router = useRouter();
 
     useEffect(() => {
         if (isExpired) return;
@@ -93,11 +94,11 @@ export default function OTPScreen() {
                 </Text>
             </View>
 
-           <View style={{marginTop:"auto"}}>
-           <AppButton onPress={function (): void {
-
-            }} title={"Verify"} disabled={otp.length < 4} />
-           </View>
+            <View style={{ marginTop: "auto"}}>
+                <AppButton onPress={function (): void {
+                    router.replace('/(tabs)');
+                }} title={"Verify"} disabled={otp.length < 4} />
+            </View>
         </KeyboardAwareScrollView>
     </SafeAreaView>
 }

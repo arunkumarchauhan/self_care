@@ -11,7 +11,6 @@ export default function AppButton({ onPress, title, disabled }: { onPress: () =>
             }}
         >
             <Text
-
                 style={{
 
                     backgroundColor: Colors.light.accentPrimary,
