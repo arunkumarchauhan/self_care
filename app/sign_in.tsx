@@ -66,8 +66,7 @@ export default function SignIn() {
                                     label="Email"
                                     hintText="patient@self.com"
                                     value={value}
-                                    onChangeText={onChange}
-                                />
+                                    onChangeText={onChange} inputBoxStyle={undefined}                                />
                                 {errors.email && (
                                     <Text style={globalTextStyles.textInputErrorStyle}>{errors.email.message}</Text>
                                 )}
@@ -97,8 +96,7 @@ export default function SignIn() {
                                     isPassowrdVisible={isPassowrdVisible}
                                     setIsPasswordVisible={setIsPasswordVisible}
                                     value={value}
-                                    onChangeText={onChange}
-                                />
+                                    onChangeText={onChange} inputBoxStyle={undefined}                                />
                                 {errors.password && (
                                     <Text style={globalTextStyles.textInputErrorStyle}>{errors.password.message}</Text>
                                 )}

@@ -33,8 +33,10 @@ export const Colors = {
     color6295E233: "#6295E233",
     colorF6C25D: "#F6C25D",
     accentSecondary1: "#FFF7DC",
+    color676A69: '#676A69',
+    color9CDDBC: "#9CDDBC"
   },
-  dark: { 
+  dark: {
     text: "#ECEDEE",
     background: "#151718",
     tint: tintColorDark,
@@ -58,6 +60,8 @@ export const Colors = {
     color6295E233: "#6295E233",
     colorF6C25D: "#F6C25D",
     accentSecondary1: "#FFF7DC",
+    color676A69: '#676A69',
+    color9CDDBC: "#9CDDBC"
   },
 };
 
