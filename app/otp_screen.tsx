@@ -56,7 +56,9 @@ export default function OTPScreen() {
                 Your Code
             </Text>
             <Text
-                style={{ marginTop: 13, ...globalTextStyles.pageSubTitle }}>
+                style={{
+                    marginTop: 13, ...globalTextStyles.pageSubTitle, marginBottom: 64,
+                }}>
                 Code send to yor Email
             </Text>
             <OtpInput numberOfDigits={4}
@@ -94,7 +96,7 @@ export default function OTPScreen() {
                 </Text>
             </View>
 
-            <View style={{ marginTop: "auto"}}>
+            <View style={{ marginTop: "auto" }}>
                 <AppButton onPress={function (): void {
                     router.replace('/(tabs)');
                 }} title={"Verify"} disabled={otp.length < 4} />

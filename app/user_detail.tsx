@@ -15,7 +15,7 @@ export default function UserDetail() {
     const [month, setMonth] = React.useState('11');
     const [year, setYear] = React.useState('2000');
     const [gender, setGender] = React.useState(Gender.Male);
-    const router=useRouter();
+    const router = useRouter();
     return (
         <SafeAreaView style={{
 
@@ -38,7 +38,9 @@ export default function UserDetail() {
                         }}
 
                     />
-                    <Text style={globalTextStyles.pageTitle}>
+                    <Text style={{
+                        ...globalTextStyles.pageTitle, marginBottom: 64,
+                    }}>
                         A little about yourself
                     </Text>
 
@@ -112,10 +114,10 @@ export default function UserDetail() {
                     <Text style={userDetailStyles.sectionTitle}>
                         Your location
                     </Text>
-                    <DropdownComponent/>
+                    <DropdownComponent />
                     <AppButton onPress={function (): void {
-             router.push('/sign_in')
-            } } title={"Continue"}/>
+                        router.push('/sign_in')
+                    }} title={"Continue"} />
                 </View>
             </KeyboardAwareScrollView>
 
@@ -144,16 +146,16 @@ function BirthdayTitleValue({ title, value, maxLength, setText
                 onChangeText={setText}
             />
 
-         
+
 
         </View>
-        
+
     );
 }
 
 const userDetailStyles = StyleSheet.create({
 
- 
+
     sectionTitle: {
         ...DefaultTheme.fonts.bold,
         fontSize: 18,
@@ -197,12 +199,12 @@ const userDetailStyles = StyleSheet.create({
 
         elevation: 2,
     },
-  
- 
-  
-   
 
-  
+
+
+
+
+
 });
 
 const Gender = {
@@ -223,13 +225,13 @@ const DropdownComponent = () => {
     const [value, setValue] = React.useState(locationsData[0].value);
 
     return <Dropdown
-    style={userDetailStyles.dropdown}
-    placeholder={locationsData[0].label}
-    dropdownPosition='top'
-    data={locationsData} onChange={function (item: any): void {
-        setValue(item.value);
-    }} labelField="label" valueField="value"
-    value={value}
+        style={userDetailStyles.dropdown}
+        placeholder={locationsData[0].label}
+        dropdownPosition='top'
+        data={locationsData} onChange={function (item: any): void {
+            setValue(item.value);
+        }} labelField="label" valueField="value"
+        value={value}
 
     />
 

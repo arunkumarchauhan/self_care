@@ -64,7 +64,6 @@ export const globalTextStyles = StyleSheet.create({
           fontSize: 16,
           letterSpacing: 0,
           color: Colors.light.grayScale2,
-          marginBottom: 64,
   
       },
   subtitle: {
@@ -100,6 +99,15 @@ export const globalTextStyles = StyleSheet.create({
     height: 48,
     alignItems: 'center',
     backgroundColor: Colors.light.grayScale5,
+  },
+  inputBoxStyle2: {
+    flexDirection: 'row',
+    width: '100%',
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    height: 48,
+    alignItems: 'center',
+    backgroundColor: 'white',
   },
   textInputErrorStyle: {
     color: Colors.light.accentPrimary4,
