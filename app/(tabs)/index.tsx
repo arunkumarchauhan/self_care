@@ -11,11 +11,12 @@ import {
 } from "@expo/vector-icons";
 import { DefaultTheme } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import {
   ColorValue,
   Image,
   ImageSourcePropType,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -25,7 +26,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const router = useRouter();
-
+  const [isSeeAllEnabled, setSeeAll] = useState(false);
+  const doctor=doctorList.at(-1);
   return (
     <ScrollView>
       <SafeAreaView
@@ -85,15 +87,38 @@ export default function HomeScreen() {
               marginTop: 8,
             }}
           >
-            <Text style={globalTextStyles.subtitle}> Recent</Text>
-            <Text
-              style={{ fontSize: 12, fontFamily: "Roboto", fontWeight: "600" }}
-            >
-              {" "}
-              See all
-            </Text>
+            {!isSeeAllEnabled && (
+              <Text style={globalTextStyles.subtitle}> Recent</Text>
+            )}
+            {!isSeeAllEnabled && (
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontFamily: "Roboto",
+                  fontWeight: "600",
+                }}
+              >
+                {" "}
+                See all
+              </Text>
+            )}
           </View>
-          <DoctorCard />
+          <Pressable
+            onPress={() => {
+              router.push({
+                pathname: "/visit_screen",
+                params: {
+                  ...doctorList.at(-1),
+                  showCancelAppointment: "true",
+                },
+              });
+            }}
+          >
+          
+          { 
+     
+          <DoctorCard name={doctor!.name} image={doctor!.image} reviewCount={doctor!.reviewCount} rating={doctor!.rating} />}
+          </Pressable>
           <BloodTestCard />
 
           <CategorySection />
@@ -105,65 +130,83 @@ export default function HomeScreen() {
               marginTop: 8,
             }}
           >
-            <Text style={globalTextStyles.subtitle}> Popular Doctors</Text>
-            <Text
-              style={{ fontSize: 12, fontFamily: "Roboto", fontWeight: "600" }}
-            >
-              {" "}
-              See all
+            <Text style={globalTextStyles.subtitle}>
+              {isSeeAllEnabled ? "All" : "Popular Doctors"}
             </Text>
+            {!isSeeAllEnabled && (
+              <Pressable
+                onPress={() => {
+                  setSeeAll(true);
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontFamily: "Roboto",
+                    fontWeight: "600",
+                  }}
+                >
+                  {" "}
+                  See all
+                </Text>
+              </Pressable>
+            )}
           </View>
 
-          {doctorList.map((e)=> <DoctorListCard
-            key={e.name}
-            image={e.image}
-            name={e.name}
-            speciality={e.speciality}
-            reviewCount={e.reviewCount}
-            rating={e.rating}
-          />)}
-          
-         
-          {/* <DoctorListCard
-            image={require("../../assets/images/dr_1.png")}
-            name={"Dr. Marvin McKinney"}
-            speciality={"Nephrologyst"}
-            reviewCount={220}
-            rating={4.6}
-          /> */}
+          {(isSeeAllEnabled ? doctorList : doctorList.slice(0, 1)).map((e) => (
+            <Pressable
+            key={e.name+e.rating}
+              onPress={() => {
+                router.push({ pathname: "/visit_screen", params: e });
+              }}
+            >
+              <DoctorListCard
+       
+                image={e.image}
+                name={e.name}
+                speciality={e.speciality}
+                reviewCount={e.reviewCount}
+                rating={e.rating}
+              />
+            </Pressable>
+          ))}
         </View>
       </SafeAreaView>
     </ScrollView>
   );
 }
-const doctorList = [
+export const doctorList = [
   {
     name: "Dr. Floyd Miles",
     image: require("../../assets/images/dr_1.png"),
     speciality: "Pediatrics",
     reviewCount: 123,
     rating: 4.9,
+    fees: 80,
   },
   {
     name: "Dr. Marvin McKinney",
-    image: require("../../assets/images/dr_1.png"),
+    image: require("../../assets/images/dr_2.png"),
     speciality: "Nephrologyst",
     reviewCount: 347,
     rating: 4.6,
+    fees: 85,
   },
   {
     name: "Dr. Guy Hawkins",
-    image: require("../../assets/images/dr_1.png"),
+    image: require("../../assets/images/dr_3.png"),
     speciality: "Dentist",
     reviewCount: 85,
     rating: 4.9,
+    fees: 86,
   },
   {
     name: "Dr. Savannah Nguyen",
-    image: require("../../assets/images/dr_1.png"),
+    image: require("../../assets/images/dr_4.png"),
     speciality: "Urologyst",
     reviewCount: 168,
     rating: 4.8,
+    fees: 88,
   },
   {
     name: "Dr. Eleanor Pena",
@@ -171,6 +214,7 @@ const doctorList = [
     speciality: "Pediatrics",
     reviewCount: 228,
     rating: 4.8,
+    fees: 88,
   },
 ];
 
@@ -386,7 +430,7 @@ function BloodTestCard() {
   );
 }
 
-function DoctorCard() {
+function DoctorCard({name,image,reviewCount,rating}:{name:string,image:ImageSourcePropType,reviewCount:number,rating:number}) {
   return (
     <View
       style={{
@@ -395,11 +439,14 @@ function DoctorCard() {
       }}
     >
       <View style={{ flexDirection: "row" }}>
-        <Image source={require("../../assets/images/dr_eleanor_pena.png")} />
+        <Image
+          source={image}
+          style={{ height: 50, width: 50 }}
+        />
         <View style={{ marginHorizontal: 8, flex: 1 }}>
           <View style={{ flexDirection: "row", alignItems: "baseline" }}>
             <Text numberOfLines={2} style={styles.recentCardTitle1}>
-              Dr. Eleanor Pena
+              {name}
             </Text>
             <View
               style={{
@@ -417,7 +464,7 @@ function DoctorCard() {
                   marginLeft: 4,
                 }}
               >
-                (220 reviews)
+                ({reviewCount} reviews)
               </Text>
               <FontAwesome
                 style={{ paddingHorizontal: 4 }}
@@ -431,7 +478,7 @@ function DoctorCard() {
                   fontWeight: "600",
                 }}
               >
-                4.8
+               {rating}
               </Text>
             </View>
           </View>

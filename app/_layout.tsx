@@ -20,7 +20,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Stack initialRouteName="visit_screen">
+      <Stack initialRouteName="onboarding">
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="splash" options={{ headerShown: false }} />
 
@@ -67,7 +67,10 @@ export default function RootLayout() {
             headerLeft: () => <CustomBackButton />,
           }}
         />
-
+        <Stack.Screen
+          name="thank_you_screen"
+          options={{ headerShown: false }}
+        />
         <Stack.Screen
           name="modal"
           options={{ presentation: "modal", title: "Modal" }}

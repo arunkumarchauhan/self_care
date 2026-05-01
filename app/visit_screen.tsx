@@ -1,19 +1,10 @@
 import ActionButton from "@/components/ui/action_button";
 import { Colors } from "@/constants/theme";
-import {
-  EvilIcons,
-  FontAwesome
-} from "@expo/vector-icons";
+import { EvilIcons, FontAwesome } from "@expo/vector-icons";
 import { DefaultTheme } from "@react-navigation/native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import {
-  ColorValue,
-  Pressable,
-  ScrollView,
-  Text,
-  View
-} from "react-native";
+import { ColorValue, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Icon from "react-native-vector-icons/Ionicons";
 import MapView from "../components/map-view";
@@ -22,19 +13,27 @@ import DrIntroCard from "../components/ui/dr_intro_card";
 
 export default function VisitScreen() {
   const [selectedDay, setSelectedDay] = useState(24);
-  const [selectedTime, setTime] = useState("");
-  const router=useRouter();
+  const [selectedTime, setTime] = useState(timings.filter((e)=>e.isAvaiable)[1].time);
+  const router = useRouter();
+  const {
+    name,
+    image,
+    speciality,
+    reviewCount,
+    rating,
+    fees,
+    showCancelAppointment,
+  } = useLocalSearchParams();
   return (
     <SafeAreaView
-    edges={["left", "right", "bottom"]}
-
+      edges={["left", "right", "bottom"]}
       style={{
         backgroundColor: DefaultTheme.colors.background,
         flex: 1,
       }}
     >
       <ScrollView>
-       <DrIntroCard showMoney={true}/>
+        <DrIntroCard showMoney={true} name={name.toString()} reviewCount={(reviewCount.toString())} reviews={(reviewCount.toString())} image={image } speciality={speciality.toString()} fees={(fees.toString())} />
 
         <View
           style={{
@@ -46,7 +45,7 @@ export default function VisitScreen() {
           }}
         >
           <View style={{ flex: 1, marginRight: 10 }}>
-            <TitleSubTitle title={"Patients"} subTitle={"+423"} />
+            <TitleSubTitle title={"Patients"} subTitle={"+" + reviewCount} />
           </View>
           <View style={{ flex: 1, marginRight: 10 }}>
             <TitleSubTitle title={"Experiences"} subTitle={"+8 year"} />
@@ -54,21 +53,22 @@ export default function VisitScreen() {
           <View style={{ flex: 1 }}>
             <TitleSubTitle
               title={"Ratings"}
-              subTitle={"4.8"}
+              subTitle={rating.toString()}
               isStarRequired={true}
             />
           </View>
         </View>
 
-        <ActionButton
-          text={"Сancel a visit"}
-          backgroundColor={Colors.dark.black}
-          arrowColorDull={Colors.light.color676A69}
-          onPress={()=>{
-            console.log("Cancel visit");
-          }}
-          
-        />
+        {showCancelAppointment == "true" && (
+          <ActionButton
+            text={"Сancel a visit"}
+            backgroundColor={Colors.dark.black}
+            arrowColorDull={Colors.light.color676A69}
+            onPress={() => {
+              console.log("Cancel visit");
+            }}
+          />
+        )}
         <View style={{ marginHorizontal: 28 }}>
           <Text style={globalTextStyles.subtitle}> Schedule</Text>
           <View style={{ height: 12 }} />
@@ -122,15 +122,24 @@ export default function VisitScreen() {
           </View>
         </View>
         <View style={{ height: 28 }} />
-        <ActionButton
-          text={"Make appointment"}
-          backgroundColor={Colors.light.accentPrimary}
-          arrowColorDull={Colors.light.color9CDDBC}
-          onPress={()=>{
-            router.push('/confirm_appointment');
-          }}
-
-        />
+        {showCancelAppointment != "true" && (
+          <ActionButton
+            text={"Make appointment"}
+            backgroundColor={Colors.light.accentPrimary}
+            arrowColorDull={Colors.light.color9CDDBC}
+            onPress={() => {
+              router.push({pathname:"/confirm_appointment",params:{
+                name,
+                image,
+                speciality,
+                reviewCount,
+                rating,
+                fees,
+                showCancelAppointment,
+              }});
+            }}
+          />
+        )}
         <View style={{ marginHorizontal: 28 }}>
           <Text style={globalTextStyles.subtitle}> About a doctor</Text>
           <View style={{ height: 12 }} />
@@ -149,7 +158,7 @@ export default function VisitScreen() {
           <Text style={globalTextStyles.subtitle}> Location</Text>
         </View>
         <View style={{ height: 12 }} />
-     <LocationDetailRow/>
+        <LocationDetailRow />
         <View style={{ height: 14 }} />
         <View style={{ marginHorizontal: 28 }}>
           <MapView />
@@ -226,7 +235,6 @@ const timings = [
     isAvaiable: false,
   },
 ];
-
 
 function CalenderTile({
   isSelected,
@@ -336,36 +344,38 @@ function TitleSubTitle({
   );
 }
 
-export  function LocationDetailRow(){
-  return    <View style={{ flexDirection: "row", marginHorizontal: 28 }}>
-  <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
-    <EvilIcons name="location" size={24} />
-    <Text
-      style={{
-        fontFamily: "Inter",
-        fontWeight: "500",
-        fontSize: 14,
-        color: Colors.light.grayScale2,
-        marginLeft: 6,
-      }}
-    >
-      3891 Ranchview Dr. Richardson, San Francisco 62639
-    </Text>
-  </View>
-  <View style={{ width: 30 }} />
-  <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
-    <FontAwesome name="hospital-o" size={24} />
-    <Text
-      style={{
-        fontFamily: "Inter",
-        fontWeight: "500",
-        color: Colors.light.grayScale2,
-        fontSize: 14,
-        marginLeft: 6,
-      }}
-    >
-      Jane Cooper Medical College
-    </Text>
-  </View>
-</View>;
+export function LocationDetailRow() {
+  return (
+    <View style={{ flexDirection: "row", marginHorizontal: 28 }}>
+      <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
+        <EvilIcons name="location" size={24} />
+        <Text
+          style={{
+            fontFamily: "Inter",
+            fontWeight: "500",
+            fontSize: 14,
+            color: Colors.light.grayScale2,
+            marginLeft: 6,
+          }}
+        >
+          3891 Ranchview Dr. Richardson, San Francisco 62639
+        </Text>
+      </View>
+      <View style={{ width: 30 }} />
+      <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
+        <FontAwesome name="hospital-o" size={24} />
+        <Text
+          style={{
+            fontFamily: "Inter",
+            fontWeight: "500",
+            color: Colors.light.grayScale2,
+            fontSize: 14,
+            marginLeft: 6,
+          }}
+        >
+          Jane Cooper Medical College
+        </Text>
+      </View>
+    </View>
+  );
 }

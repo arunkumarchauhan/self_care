@@ -3,11 +3,13 @@ import AppButton from "@/components/ui/app_button";
 import { Colors } from "@/constants/theme";
 import { Octicons } from "@expo/vector-icons";
 import { DefaultTheme } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 export default function PaymentOptionsScreen() {
   const [isUpiSelected, setUpiSelected] = useState(false);
+  const router=useRouter();
   return (
     <SafeAreaView
       edges={["left", "right", "bottom"]}
@@ -41,7 +43,7 @@ export default function PaymentOptionsScreen() {
         <View>
           <AppButton
             onPress={function (): void {
-              console.log("Payment done");
+              router.push('/thank_you_screen');
             }}
             title={"Pay"}
           />

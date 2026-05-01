@@ -3,12 +3,13 @@ import AppButton from "@/components/ui/app_button";
 import DrIntroCard from "@/components/ui/dr_intro_card";
 import { Colors } from "@/constants/theme";
 import { DefaultTheme } from "@react-navigation/native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LocationDetailRow } from "./visit_screen";
 
 export default function ConfirmAppointment() {
+  const doctor = useLocalSearchParams();
   return (
     <SafeAreaView
       edges={["left", "right", "bottom"]}
@@ -18,7 +19,15 @@ export default function ConfirmAppointment() {
       }}
     >
       <ScrollView>
-        <DrIntroCard showMoney={false} />
+        <DrIntroCard
+          showMoney={false}
+          name={doctor?.name.toString()}
+          reviewCount={doctor?.reviewCount.toString()}
+          reviews={doctor?.rating.toString()}
+          image={doctor?.image}
+          speciality={doctor!.speciality.toString()}
+          fees={doctor!.fees.toString()}
+        />
         <View style={{ height: 28 }} />
 
         <View
@@ -40,7 +49,7 @@ export default function ConfirmAppointment() {
         </View>
         <View style={{ height: 15 }} />
         <LocationDetailRow />
-        <View style={{ marginHorizontal: 28, marginTop: 14, }}>
+        <View style={{ marginHorizontal: 28, marginTop: 14 }}>
           <MapView />
           <View style={{ height: 36 }} />
           <View
@@ -56,28 +65,30 @@ export default function ConfirmAppointment() {
           <View style={{ height: 16 }} />
           <AppButton
             onPress={function (): void {
-             router.push('/payment_options_screen');
+              router.push("/payment_options_screen");
             }}
             title={"Go to payment"}
           />
-        <View style={{ height: 28 }} />
-       <View style={{alignItems:'center'}}>
-       <Pressable onPress={()=>{
-            console.log("Hello ");
-          }}>
-            <Text
-              style={{
-                fontFamily: "Roboto",
-                fontSize: 16,
-                fontWeight: "600",
-                color: Colors.light.grayScale2,
+          <View style={{ height: 28 }} />
+          <View style={{ alignItems: "center" }}>
+            <Pressable
+              onPress={() => {
+                console.log("Hello ");
               }}
             >
-              Cancel reservation
-            </Text>
-          </Pressable>
-       </View>
-       <View style={{ height: 28 }} />
+              <Text
+                style={{
+                  fontFamily: "Roboto",
+                  fontSize: 16,
+                  fontWeight: "600",
+                  color: Colors.light.grayScale2,
+                }}
+              >
+                Cancel reservation
+              </Text>
+            </Pressable>
+          </View>
+          <View style={{ height: 28 }} />
         </View>
       </ScrollView>
     </SafeAreaView>

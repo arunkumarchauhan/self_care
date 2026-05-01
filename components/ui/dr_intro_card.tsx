@@ -1,9 +1,9 @@
 import { Colors } from "@/constants/theme";
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
-import { Image, Text, View } from "react-native";
+import { Image, ImageSourcePropType, Text, View } from "react-native";
 import Feather from "react-native-vector-icons/Feather";
 
-export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
+export default function DrIntroCard({ showMoney ,name,reviewCount,reviews,image,speciality,fees}: { showMoney: boolean ,name:string|undefined,reviewCount:string|undefined,reviews:string|undefined,image:ImageSourcePropType|any,speciality:string,fees:string}) {
   return (
     <View
       style={{
@@ -19,7 +19,7 @@ export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
     >
       <View style={{ position: "relative" }}>
         <Image
-          source={require("../../assets/images/dr_eleanor_pena.png")}
+          source={image}
           style={{
             width: 120,
             height: 120,
@@ -41,7 +41,7 @@ export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
             gap:3,
           }}
         >
-          <Text style={{fontWeight:'600', fontSize:14,fontFamily:'Inter'}}>4.8</Text>
+          <Text style={{fontWeight:'600', fontSize:14,fontFamily:'Inter'}}>{reviewCount}</Text>
           <FontAwesome name='star'/>
         </View>
       </View>
@@ -64,9 +64,9 @@ export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
                 fontWeight: "600",
                 flexShrink: 1,
               }}
-              numberOfLines={1}
+              numberOfLines={3}
             >
-              Dr. Elenor Pena
+              {name}
             </Text>
 
             {showMoney && (
@@ -81,7 +81,7 @@ export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
           <Text
             style={{ fontFamily: "Inter", fontWeight: "500", fontSize: 14 }}
           >
-            Paediatric
+            {speciality}
           </Text>
         </View>
 
@@ -124,7 +124,7 @@ export default function DrIntroCard({ showMoney }: { showMoney: boolean }) {
                 marginLeft: "auto",
               }}
             >
-              $80
+              ${fees}
             </Text>
           )}
         </View>
