@@ -3,6 +3,7 @@ import AppButton from "@/components/ui/app_button";
 import DrIntroCard from "@/components/ui/dr_intro_card";
 import { Colors } from "@/constants/theme";
 import { DefaultTheme } from "@react-navigation/native";
+import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LocationDetailRow } from "./visit_screen";
@@ -55,7 +56,7 @@ export default function ConfirmAppointment() {
           <View style={{ height: 16 }} />
           <AppButton
             onPress={function (): void {
-              console.log('not implemented');
+             router.push('/payment_options_screen');
             }}
             title={"Go to payment"}
           />

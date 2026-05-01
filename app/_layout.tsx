@@ -37,7 +37,7 @@ export default function RootLayout() {
               backgroundColor: Colors.light.white, // This sets the color for the whole top bar
             },
             headerTitle: "",
-            headerShadowVisible: false,      
+            headerShadowVisible: false,
             headerLeft: () => <CustomBackButton />,
           }}
         />
@@ -50,7 +50,20 @@ export default function RootLayout() {
               backgroundColor: Colors.light.white, // This sets the color for the whole top bar
             },
             headerTitle: "",
-            headerShadowVisible: false,      
+            headerShadowVisible: false,
+            headerLeft: () => <CustomBackButton />,
+          }}
+        />
+
+        <Stack.Screen
+          name="payment_options_screen"
+          options={{
+            headerShown: true,
+            headerStyle: {
+              backgroundColor: Colors.light.grayScale3, // This sets the color for the whole top bar
+            },
+            headerTitle: "",
+            headerShadowVisible: false,
             headerLeft: () => <CustomBackButton />,
           }}
         />
