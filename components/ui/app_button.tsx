@@ -1,12 +1,13 @@
 import { Colors } from "@/constants/theme";
-import { Pressable, Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
 export default function AppButton({ onPress, title, disabled }: { onPress: () => void, title: string, disabled?: boolean }) {
     return (
-        <Pressable
+       <View style={{alignItems:'center'}}>
+         <Pressable
             onPress={onPress}
             disabled={disabled}
             style={{
-                alignItems: 'center',
+              
                 opacity: disabled ? 0.6 : 1,
             }}
         >
@@ -26,5 +27,6 @@ export default function AppButton({ onPress, title, disabled }: { onPress: () =>
             >
                 {title}
             </Text>
-        </Pressable>);
+        </Pressable>
+       </View>);
 }

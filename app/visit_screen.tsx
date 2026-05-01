@@ -1,142 +1,40 @@
+import ActionButton from "@/components/ui/action_button";
 import { Colors } from "@/constants/theme";
 import {
   EvilIcons,
-  FontAwesome,
-  Ionicons,
-  MaterialIcons,
+  FontAwesome
 } from "@expo/vector-icons";
-import { DefaultTheme, useNavigation } from "@react-navigation/native";
+import { DefaultTheme } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
   ColorValue,
-  Image,
   Pressable,
   ScrollView,
   Text,
-  TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Feather from "react-native-vector-icons/Feather";
 import Icon from "react-native-vector-icons/Ionicons";
 import MapView from "../components/map-view";
 import { globalTextStyles } from "../components/themed-text";
+import DrIntroCard from "../components/ui/dr_intro_card";
 
 export default function VisitScreen() {
   const [selectedDay, setSelectedDay] = useState(24);
   const [selectedTime, setTime] = useState("");
+  const router=useRouter();
   return (
     <SafeAreaView
+    edges={["left", "right", "bottom"]}
+
       style={{
         backgroundColor: DefaultTheme.colors.background,
         flex: 1,
       }}
     >
       <ScrollView>
-        <View style={{ flexDirection: "row" }}>
-          <CustomBackButton />
-          <Text
-            style={{ fontFamily: "Roboto", fontSize: 16, fontWeight: "600" }}
-          >
-            {" "}
-            Back
-          </Text>
-        </View>
-        <View
-          style={{
-            flexDirection: "row",
-            backgroundColor: Colors.light.white,
-            paddingHorizontal: 26,
-            paddingBottom: 45,
-            paddingTop: 16,
-            borderBottomRightRadius: 30,
-            borderBottomLeftRadius: 30,
-            overflow: "hidden",
-          }}
-        >
-          <Image
-            source={require("../assets/images/dr_eleanor_pena.png")}
-            style={{ width: 120, height: 120, borderRadius: 10 }}
-            resizeMode="cover"
-          />
-
-          <View style={{ marginLeft: 18, flex: 1 , justifyContent:'space-between'}}>
-            <View>
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <Text
-                  style={{
-                    fontFamily: "Roboto",
-                    fontSize: 18,
-                    fontWeight: "600",
-                    flexShrink: 1,
-                  }}
-                  numberOfLines={1}
-                >
-                  Dr. Elenor Pena
-                </Text>
-                <Feather
-                  name="more-horizontal"
-                  size={26}
-                  color={Colors.dark.grayScale2}
-                />
-              </View>
-
-              <Text
-                style={{ fontFamily: "Inter", fontWeight: "500", fontSize: 14 }}
-              >
-                Paediatric
-              </Text>
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 14,
-                alignItems: "center",
-                marginTop: 24,
-              }}
-            >
-              <Ionicons
-                name="chatbubble-ellipses-outline"
-                size={25}
-                color={Colors.light.white}
-                style={{
-                  backgroundColor: Colors.light.accentPrimary,
-                  borderRadius: 12,
-                  padding: 8,
-                  height: 42,
-                }}
-              />
-              <Feather
-                name="phone"
-                size={25}
-                color={Colors.light.white}
-                style={{
-                  backgroundColor: Colors.light.accentPrimary3,
-                  borderRadius: 12,
-                  padding: 8,
-                  height: 42,
-                }}
-              />
-              <Text
-                style={{
-                  fontFamily: "Inter",
-                  fontWeight: "600",
-                  fontSize: 28,
-                  marginLeft: "auto",
-                }}
-              >
-                $80
-              </Text>
-            </View>
-          </View>
-        </View>
+       <DrIntroCard showMoney={true}/>
 
         <View
           style={{
@@ -166,6 +64,10 @@ export default function VisitScreen() {
           text={"Сancel a visit"}
           backgroundColor={Colors.dark.black}
           arrowColorDull={Colors.light.color676A69}
+          onPress={()=>{
+            console.log("Cancel visit");
+          }}
+          
         />
         <View style={{ marginHorizontal: 28 }}>
           <Text style={globalTextStyles.subtitle}> Schedule</Text>
@@ -224,6 +126,10 @@ export default function VisitScreen() {
           text={"Make appointment"}
           backgroundColor={Colors.light.accentPrimary}
           arrowColorDull={Colors.light.color9CDDBC}
+          onPress={()=>{
+            router.push('/confirm_appointment');
+          }}
+
         />
         <View style={{ marginHorizontal: 28 }}>
           <Text style={globalTextStyles.subtitle}> About a doctor</Text>
@@ -243,37 +149,7 @@ export default function VisitScreen() {
           <Text style={globalTextStyles.subtitle}> Location</Text>
         </View>
         <View style={{ height: 12 }} />
-        <View style={{ flexDirection: "row", marginHorizontal: 28 }}>
-          <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
-            <EvilIcons name="location" size={24} />
-            <Text
-              style={{
-                fontFamily: "Inter",
-                fontWeight: "500",
-                fontSize: 14,
-                color: Colors.light.grayScale2,
-                marginLeft: 6,
-              }}
-            >
-              3891 Ranchview Dr. Richardson, San Francisco 62639
-            </Text>
-          </View>
-          <View style={{ width: 30 }} />
-          <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
-            <FontAwesome name="hospital-o" size={24} />
-            <Text
-              style={{
-                fontFamily: "Inter",
-                fontWeight: "500",
-                color: Colors.light.grayScale2,
-                fontSize: 14,
-                marginLeft: 6,
-              }}
-            >
-              Jane Cooper Medical College
-            </Text>
-          </View>
-        </View>
+     <LocationDetailRow/>
         <View style={{ height: 14 }} />
         <View style={{ marginHorizontal: 28 }}>
           <MapView />
@@ -350,60 +226,7 @@ const timings = [
     isAvaiable: false,
   },
 ];
-function ActionButton({
-  text,
-  backgroundColor,
-  arrowColorDull,
-}: {
-  text: string;
-  backgroundColor: ColorValue;
-  arrowColorDull: ColorValue;
-}) {
-  return (
-    <View
-      style={{
-        borderRadius: 10,
-        backgroundColor: backgroundColor,
-        padding: 18,
-        marginHorizontal: 28,
-        marginTop: 14,
-        marginBottom: 22,
-        flexDirection: "row",
-        alignItems: "center",
-      }}
-    >
-      <View
-        style={{
-          height: 8,
-          width: 8,
-          borderRadius: 4,
-          backgroundColor: Colors.light.white,
-          marginRight: 5,
-        }}
-      />
-      <Text
-        style={{
-          color: Colors.light.white,
-          fontWeight: "600",
-          fontFamily: "Roboto",
-        }}
-      >
-        {text}
-      </Text>
-      <MaterialIcons
-        name="arrow-forward-ios"
-        color={arrowColorDull}
-        size={12}
-        style={{ marginLeft: "auto" }}
-      />
-      <MaterialIcons
-        name="arrow-forward-ios"
-        color={Colors.light.white}
-        size={12}
-      />
-    </View>
-  );
-}
+
 
 function CalenderTile({
   isSelected,
@@ -512,14 +335,37 @@ function TitleSubTitle({
     </View>
   );
 }
-export const CustomBackButton = () => {
-  const navigation = useNavigation();
-  return (
-    <TouchableOpacity
-      onPress={() => navigation.goBack()}
-      style={{ marginLeft: 24 }}
+
+export  function LocationDetailRow(){
+  return    <View style={{ flexDirection: "row", marginHorizontal: 28 }}>
+  <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
+    <EvilIcons name="location" size={24} />
+    <Text
+      style={{
+        fontFamily: "Inter",
+        fontWeight: "500",
+        fontSize: 14,
+        color: Colors.light.grayScale2,
+        marginLeft: 6,
+      }}
     >
-      <Icon name="chevron-back" size={20} color="#000" />
-    </TouchableOpacity>
-  );
-};
+      3891 Ranchview Dr. Richardson, San Francisco 62639
+    </Text>
+  </View>
+  <View style={{ width: 30 }} />
+  <View style={{ flex: 1, flexDirection: "row", minWidth: 0 }}>
+    <FontAwesome name="hospital-o" size={24} />
+    <Text
+      style={{
+        fontFamily: "Inter",
+        fontWeight: "500",
+        color: Colors.light.grayScale2,
+        fontSize: 14,
+        marginLeft: 6,
+      }}
+    >
+      Jane Cooper Medical College
+    </Text>
+  </View>
+</View>;
+}
