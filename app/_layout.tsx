@@ -20,8 +20,16 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Stack initialRouteName="onboarding">
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack initialRouteName="(tabs)">
+        <Stack.Screen
+          name="(tabs)"
+          options={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: DefaultTheme.colors.background,
+            },
+          }}
+        />
         <Stack.Screen name="splash" options={{ headerShown: false }} />
 
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
