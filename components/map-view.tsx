@@ -9,6 +9,29 @@ const DEFAULT_LOCATION = {
   longitude: -46.6388,
 };
 
+const DEFAULT_MAP_POSITION = {
+  lat: DEFAULT_LOCATION.latitude,
+  lng: DEFAULT_LOCATION.longitude,
+};
+
+const LOCATION_PIN_ICON = `
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <path fill="#66CA98" stroke="#1C1F1E" stroke-width="2" d="M16 2C10.48 2 6 6.48 6 12c0 7.5 10 18 10 18s10-10.5 10-18C26 6.48 21.52 2 16 2Z" />
+  <circle cx="16" cy="12" r="4" fill="#FFFFFF" />
+</svg>
+`;
+
+const DEFAULT_MAP_MARKERS = [
+  {
+    id: "clinic-location",
+    position: DEFAULT_MAP_POSITION,
+    icon: LOCATION_PIN_ICON,
+    size: [32, 32] as [number, number],
+    iconAnchor: [16, 32] as [number, number],
+    title: "Clinic location",
+  },
+];
+
 export default function MapView() {
   const [webViewContent, setWebViewContent] = useState<string | null>(null);
 
@@ -62,10 +85,8 @@ export default function MapView() {
     <View style={{ height: 220, borderRadius: 8, overflow: "hidden" }}>
       <LeafletView
         source={{ html: webViewContent }}
-        mapCenterPosition={{
-          lat: DEFAULT_LOCATION.latitude,
-          lng: DEFAULT_LOCATION.longitude,
-        }}
+        mapCenterPosition={DEFAULT_MAP_POSITION}
+        mapMarkers={DEFAULT_MAP_MARKERS}
       />
     </View>
   );
