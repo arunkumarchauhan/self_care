@@ -98,6 +98,7 @@ export default function OTPScreen() {
 
             <View style={{ marginTop: "auto" }}>
                 <AppButton onPress={function (): void {
+                       router.dismissAll(); 
                     router.replace('/(tabs)');
                 }} title={"Verify"} disabled={otp.length < 4} />
             </View>

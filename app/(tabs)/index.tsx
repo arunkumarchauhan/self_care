@@ -157,6 +157,7 @@ export default function HomeScreen() {
             <Pressable
             key={e.name+e.rating}
               onPress={() => {
+             
                 router.push({ pathname: "/visit_screen", params: e });
               }}
             >
